@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Input to List with Limit & Remove</title>
+</head>
+<body>
+  <input type="text" id="myInput" placeholder="Enter value" />
+  <button onclick="addToArray()">Add to Array</button>
+  <br><br>
+  <input type="number" id="removeIndex" placeholder="Item number to remove" min="1" />
+  <button onclick="removeItem()">Remove Item</button>
+
+  <ol id="myList"></ol>
+
+  <script>
+    const myArray = [];
+
+    // Function to add input to array, max 5 items
+    function addToArray() {
+      const input = document.getElementById('myInput');
+      const value = input.value.trim();
+
+      if (value === "") {
+        alert("Please enter some text");
+        return;
+      }
+
+      if (myArray.length >= 5) {
+        alert("You cannot add more than 5 items");
+        return;
+      }
+
+      myArray.push(value);
+      input.value = "";
+      updateList(); // automatically update list
+    }
+
+    // Function to update the list display
+    function updateList() {
+      const list = document.getElementById('myList');
+      list.innerHTML = "";
+
+      myArray.forEach(function(item, index) {
+        const li = document.createElement('li');
+        li.textContent = (index + 1) + ". " + item; // show item number
+        list.appendChild(li);
+      });
+    }
+
+    // Function to remove item by index
+    function removeItem() {
+      const indexInput = document.getElementById('removeIndex');
+      const index = parseInt(indexInput.value);
+
+      if (isNaN(index) || index < 1 || index > myArray.length) {
+        alert("Please enter a valid item number");
+        return;
+      }
+
+      // Remove item at position (index - 1)
+      myArray.splice(index - 1, 1);
+      indexInput.value = ""; // clear input
+      updateList(); // refresh list display
+    }
+  </script>
+</body>
+</html>
